@@ -18,7 +18,7 @@ class MainWindow(QMainWindow):
     def __init__(self, state: AppState):
         super().__init__()
         self.state = state
-        self.setWindowTitle(APP_NAME)
+        self.setWindowTitle("CNCTD.KONTOR")
         self.setWindowIcon(QIcon(str(resource_path("assets/cnctd_stock.ico"))))
         self.setMinimumSize(1100, 700)
 
@@ -26,25 +26,19 @@ class MainWindow(QMainWindow):
         header.setObjectName("HeaderBar")
         header.setFixedHeight(64)
         logo = QLabel()
-        pix = QPixmap(str(resource_path("assets/icon.png")))
-        if not pix.isNull():
-            logo.setPixmap(pix.scaled(44, 44, Qt.KeepAspectRatio, Qt.SmoothTransformation))
-        title = QLabel("CNCTD")
-        title.setObjectName("AppTitle")
-        dot = QLabel(".")
-        dot.setObjectName("AppTitleAccent")
-        title2 = QLabel("STOCK")
-        title2.setObjectName("AppTitle")
+        pix = QPixmap(str(resource_path("assets/verse-logo.png")))
+        logo.setAccessibleName("CNCTD.KONTOR")
+        if pix.isNull():
+            logo.setText("CNCTD.KONTOR")
+        else:
+            logo.setStyleSheet("background: #0a0a0b; padding: 8px; border-radius: 6px;")
+            logo.setPixmap(pix.scaledToWidth(222, Qt.SmoothTransformation))
         subtitle = QLabel("Lagerbestand · Rechnungen · Lieferscheine · Buchhaltung")
         subtitle.setObjectName("AppSubtitle")
         h = QHBoxLayout(header)
         h.setContentsMargins(18, 8, 22, 8)
         h.setSpacing(0)
         h.addWidget(logo)
-        h.addSpacing(12)
-        h.addWidget(title)
-        h.addWidget(dot)
-        h.addWidget(title2)
         h.addSpacing(18)
         h.addWidget(subtitle)
         h.addStretch(1)
