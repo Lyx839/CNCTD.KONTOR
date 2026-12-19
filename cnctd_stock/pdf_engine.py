@@ -495,8 +495,8 @@ class DocumentRenderer:
             leftMargin=MARGIN_L, rightMargin=MARGIN_R,
             topMargin=15 * mm + HEADER_H, bottomMargin=FOOTER_H + 4 * mm,
             title=f"{label} {self.d.number}",
-            author=self.s.get("sender_name") or "CNCTD.STOCK",
-            creator="CNCTD.STOCK",
+            author=self.s.get("sender_name") or "CNCTD.KONTOR",
+            creator="CNCTD.KONTOR",
         )
         bottom = FOOTER_H + 4 * mm
         first_frame = Frame(MARGIN_L, bottom, CONTENT_W, PAGE_H - 15 * mm - HEADER_H - bottom,

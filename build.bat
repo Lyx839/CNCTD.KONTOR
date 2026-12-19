@@ -1,8 +1,8 @@
 @echo off
 REM ==========================================================================
-REM  CNCTD.STOCK - Build-Skript
-REM  Erzeugt dist\CNCTD.STOCK.exe (portabel) und, falls Inno Setup 6
-REM  installiert ist, zusaetzlich installer\Output\CNCTD.STOCK_Setup.exe
+REM  CNCTD.KONTOR - Build-Skript
+REM  Erzeugt dist\CNCTD.KONTOR.exe (portabel) und, falls Inno Setup 6
+REM  installiert ist, zusaetzlich installer\Output\CNCTD.KONTOR_Setup.exe
 REM ==========================================================================
 setlocal
 cd /d "%~dp0"
@@ -25,7 +25,7 @@ if not exist "assets\cnctd_stock.ico" goto :error
 
 echo [4/5] Baue portable EXE mit PyInstaller ...
 %PY% -m PyInstaller --noconfirm --clean --noconsole --onefile ^
-    --name "CNCTD.STOCK" ^
+    --name "CNCTD.KONTOR" ^
     --icon "assets\cnctd_stock.ico" ^
     --version-file "version_info.txt" ^
     --add-data "assets;assets" ^
@@ -46,8 +46,8 @@ if defined ISCC (
 )
 
 echo.
-echo Fertig!  Portable EXE: dist\CNCTD.STOCK.exe
-if defined ISCC echo          Installer:     installer\Output\CNCTD.STOCK_Setup.exe
+echo Fertig!  Portable EXE: dist\CNCTD.KONTOR.exe
+if defined ISCC echo          Installer:     installer\Output\CNCTD.KONTOR_Setup.exe
 exit /b 0
 
 :error

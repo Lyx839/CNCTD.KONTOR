@@ -130,14 +130,14 @@ class CustomersTab(QWidget):
 
         self.search = QLineEdit()
         self.search.setObjectName("Search")
-        self.search.setPlaceholderText("🔍  Kunden durchsuchen (Name, Ort, Nr., E-Mail …)")
+        self.search.setPlaceholderText("Kunden durchsuchen (Name, Ort, Nr., E-Mail …)")
         self.search.setClearButtonEnabled(True)
-        self.btn_add = QPushButton("＋  Kunde anlegen")
+        self.btn_add = QPushButton("Kunde anlegen")
         self.btn_add.setObjectName("Primary")
         self.btn_edit = QPushButton("Kunde bearbeiten")
         self.btn_delete = QPushButton("Kunde löschen")
         self.btn_delete.setObjectName("Danger")
-        self.btn_doc = QPushButton("Dokument für Kunde erstellen  ➜")
+        self.btn_doc = QPushButton("Beleg erstellen")
 
         bar = QHBoxLayout()
         bar.setSpacing(8)

@@ -137,7 +137,7 @@ class ArchiveDialog(QDialog):
         self.setWindowTitle("Dokumentenarchiv (GoBD)")
         self.resize(1180, 600)
 
-        self.search = _search_field("🔍  Archiv durchsuchen (Nummer, Empfänger, Sendungsnummer …)")
+        self.search = _search_field("Archiv durchsuchen (Nummer, Empfänger, Sendungsnummer …)")
         self.table = _make_table(self.COLS)
         self.table.horizontalHeader().setSectionResizeMode(3, QHeaderView.Stretch)
 
@@ -344,7 +344,7 @@ class AuditLogDialog(QDialog):
         self.db = state.db
         self.setWindowTitle("Änderungsprotokoll (GoBD)")
         self.resize(1180, 640)
-        self.search = _search_field("🔍  Protokoll durchsuchen …")
+        self.search = _search_field("Protokoll durchsuchen …")
         self.table = _make_table(self.COLS)
         self.table.horizontalHeader().setSectionResizeMode(4, QHeaderView.Stretch)
         info = QLabel("Jeder Eintrag ist mit seinem Vorgänger per SHA-256 verkettet und kann weder geändert "

@@ -139,7 +139,7 @@ class BookingDialog(QDialog):
         self.receipt.setReadOnly(True)
         self.receipt.setPlaceholderText("PDF oder Foto des Belegs")
         btn_receipt = QPushButton("Beleg wählen …")
-        btn_clear = QPushButton("✕")
+        btn_clear = QPushButton("×")
         btn_clear.setFixedWidth(36)
         receipt_row = QHBoxLayout()
         receipt_row.addWidget(self.receipt, 1)
@@ -535,8 +535,8 @@ class OverviewPage(_Page):
             grid.addWidget(t, i // 3, i % 3)
 
         actions = QHBoxLayout()
-        for text, slot, primary in [("＋ Ausgabe erfassen", tab.add_expense, True),
-                                    ("＋ Einnahme erfassen", tab.add_income, False),
+        for text, slot, primary in [("Ausgabe erfassen", tab.add_expense, True),
+                                    ("Einnahme erfassen", tab.add_income, False),
                                     ("Barverkauf (Kasse)", tab.add_cash_sale, False),
                                     ("Kontoauszug importieren", tab.import_bank, False),
                                     ("Geldtransit", tab.add_transit, False)]:
@@ -594,7 +594,7 @@ class OverviewPage(_Page):
         if not self.db.get_settings().get("tax_number") and not self.db.get_settings().get("vat_id"):
             todo.append("In den Einstellungen ist keine <b>Steuernummer</b> hinterlegt – Pflichtangabe auf Rechnungen.")
         todo += [n for n in rep.notes if "Bankums" not in n]   # Bankumsätze stehen schon oben
-        self.todo.setText("<br>".join(f"• {t}" for t in todo) if todo else "Alles erledigt. 👍")
+        self.todo.setText("<br>".join(f"• {t}" for t in todo) if todo else "Alles erledigt.")
 
 
 class JournalPage(_Page):
@@ -607,7 +607,7 @@ class JournalPage(_Page):
         self.account.addItem("Alle Konten", None)
         for key, label in acc.ACCOUNTS.items():
             self.account.addItem(label, key)
-        self.search = _search_field("🔍  Buchungen durchsuchen …")
+        self.search = _search_field("Buchungen durchsuchen …")
         self.table = _make_table(self.COLS)
         self.table.horizontalHeader().setSectionResizeMode(5, QHeaderView.Stretch)
         self.table.setSortingEnabled(False)
@@ -620,7 +620,7 @@ class JournalPage(_Page):
         head.addWidget(self.search, 1)
 
         bar = QHBoxLayout()
-        for text, slot, name in [("＋ Ausgabe", tab.add_expense, "Primary"), ("＋ Einnahme", tab.add_income, ""),
+        for text, slot, name in [("Ausgabe", tab.add_expense, "Primary"), ("Einnahme", tab.add_income, ""),
                                  ("Geldtransit", tab.add_transit, ""), ("Beleg öffnen", self._open_receipt, ""),
                                  ("Stornieren …", self._cancel, "Danger")]:
             b = QPushButton(text)
@@ -662,7 +662,7 @@ class JournalPage(_Page):
             self.table.setItem(r, 6, _money_item(b["gross_cents"]))
             self.table.setItem(r, 7, _money_item(b["vat_cents"], colored=False) if b["vat_cents"] else
                                QTableWidgetItem(""))
-            receipt = QTableWidgetItem("📎" if b["receipt_path"] else "")
+            receipt = QTableWidgetItem("Ja" if b["receipt_path"] else "")
             receipt.setToolTip(b["receipt_original_name"])
             receipt.setTextAlignment(Qt.AlignCenter)
             self.table.setItem(r, 8, receipt)
@@ -792,7 +792,7 @@ class BankPage(_Page):
         btn_import.setObjectName("Primary")
         self.cb_open = QCheckBox("Nur ungebuchte")
         self.cb_open.setChecked(True)
-        self.search = _search_field("🔍  Umsätze durchsuchen …")
+        self.search = _search_field("Umsätze durchsuchen …")
         head = QHBoxLayout()
         head.addWidget(QLabel("Konto"))
         head.addWidget(self.import_account)
@@ -900,8 +900,8 @@ class CashPage(_Page):
         self.table.horizontalHeader().setSectionResizeMode(2, QHeaderView.Stretch)
         bar = QHBoxLayout()
         self.btn_opening = QPushButton("Anfangsbestand erfassen …")
-        for text, slot, name in [("＋ Kasseneinnahme (Barverkauf)", tab.add_cash_sale, "Primary"),
-                                 ("＋ Kassenausgabe", tab.add_cash_expense, ""),
+        for text, slot, name in [("Kasseneinnahme (Barverkauf)", tab.add_cash_sale, "Primary"),
+                                 ("Kassenausgabe", tab.add_cash_expense, ""),
                                  ("Geldtransit", tab.add_transit, "")]:
             b = QPushButton(text)
             if name:

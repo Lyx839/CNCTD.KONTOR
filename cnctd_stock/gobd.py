@@ -348,7 +348,7 @@ def restore_backup(db: Database, source: Path) -> str:
         if zipfile.is_zipfile(source):
             zf = zipfile.ZipFile(source)
             if "cnctd_stock.db" not in zf.namelist():
-                raise GoBDError("Die ZIP-Datei enthält keine CNCTD.STOCK-Datenbank.")
+                raise GoBDError("Die ZIP-Datei enthält keine CNCTD.KONTOR-Datenbank.")
             tmp_db.write_bytes(zf.read("cnctd_stock.db"))
         else:
             shutil.copyfile(source, tmp_db)
@@ -357,7 +357,7 @@ def restore_backup(db: Database, source: Path) -> str:
             src.execute("SELECT COUNT(*) FROM articles").fetchone()
             src.execute("SELECT COUNT(*) FROM settings").fetchone()
         except sqlite3.DatabaseError as exc:
-            raise GoBDError("Die Datei ist keine gültige CNCTD.STOCK-Sicherung.") from exc
+            raise GoBDError("Die Datei ist keine gültige CNCTD.KONTOR-Sicherung.") from exc
 
         try:
             current_docs = db.conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
@@ -457,7 +457,7 @@ def _index_xml(supplier: str, period: tuple[date, date] | None) -> str:
              "  <DataSupplier>", f"    <Name>{escape(supplier)}</Name>",
              "    <Location></Location>",
              f"    <Comment>Export aus {APP_NAME} {APP_VERSION}</Comment>", "  </DataSupplier>",
-             "  <Media>", "    <Name>CNCTD.STOCK Export</Name>"]
+             "  <Media>", "    <Name>CNCTD.KONTOR Export</Name>"]
     for file, (name, desc, cols) in EXPORT_TABLES.items():
         parts += ["    <Table>", f"      <URL>{file}</URL>", f"      <Name>{name}</Name>",
                   f"      <Description>{escape(desc)}</Description>"]

@@ -164,7 +164,7 @@ class DocumentsTab(QWidget):
         frame, layout = card("Bestand")
         self.stock_search = QLineEdit()
         self.stock_search.setObjectName("Search")
-        self.stock_search.setPlaceholderText("🔍  Artikel suchen …")
+        self.stock_search.setPlaceholderText("Artikel suchen …")
         self.stock_search.setClearButtonEnabled(True)
 
         self.stock_model = ArticleTableModel(self, compact=True)
@@ -178,7 +178,7 @@ class DocumentsTab(QWidget):
         self.stock_view.horizontalHeader().resizeSection(3, 62)
         self.stock_view.horizontalHeader().resizeSection(4, 82)
 
-        btn_add = QPushButton("In den Warenkorb  ➜")
+        btn_add = QPushButton("In den Warenkorb")
         btn_add.setObjectName("Primary")
         hint = QLabel("Artikel per Drag & Drop in den Warenkorb ziehen, doppelklicken "
                       "oder markieren und „In den Warenkorb“ wählen. Mehrfachauswahl mit Strg/Shift.")
@@ -220,7 +220,7 @@ class DocumentsTab(QWidget):
         type_row.addStretch(1)
         self.btn_new = QPushButton("Neues Dokument")
         self.btn_new.setToolTip("Kunde, Adressen, Versand und Warenkorb zurücksetzen")
-        self.btn_archive = QPushButton("📁  Dokumentenarchiv")
+        self.btn_archive = QPushButton("Dokumentenarchiv")
         type_row.addWidget(self.btn_new)
         type_row.addWidget(self.btn_archive)
         head_layout.addLayout(type_row)
@@ -363,7 +363,7 @@ class DocumentsTab(QWidget):
         self.cb_deduct.setToolTip("Zieht die Mengen im Warenkorb vom Lagerbestand ab.")
         self.btn_preview = QPushButton("Vorschau")
         self.btn_preview.setToolTip("Erstellt eine unverbindliche Vorschau ohne Nummernvergabe und Archiv-Eintrag.")
-        self.btn_print = QPushButton("🖨  Erstellen && drucken")
+        self.btn_print = QPushButton("Erstellen && drucken")
         self.btn_create = QPushButton("PDF erstellen && öffnen")
         self.btn_create.setObjectName("Primary")
         actions = QVBoxLayout()

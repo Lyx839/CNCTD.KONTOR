@@ -18,7 +18,7 @@ class MainWindow(QMainWindow):
     def __init__(self, state: AppState):
         super().__init__()
         self.state = state
-        self.setWindowTitle("CNCTD.KONTOR")
+        self.setWindowTitle(APP_NAME)
         self.setWindowIcon(QIcon(str(resource_path("assets/cnctd_stock.ico"))))
         self.setMinimumSize(1100, 700)
 
@@ -31,9 +31,9 @@ class MainWindow(QMainWindow):
         if pix.isNull():
             logo.setText("CNCTD.KONTOR")
         else:
-            logo.setStyleSheet("background: #0a0a0b; padding: 8px; border-radius: 6px;")
+            logo.setStyleSheet("background: #0A0A0B; padding: 8px; border-radius: 6px;")
             logo.setPixmap(pix.scaledToWidth(222, Qt.SmoothTransformation))
-        subtitle = QLabel("Lagerbestand · Rechnungen · Lieferscheine · Buchhaltung")
+        subtitle = QLabel("Lager und Buchhaltung")
         subtitle.setObjectName("AppSubtitle")
         h = QHBoxLayout(header)
         h.setContentsMargins(18, 8, 22, 8)
@@ -53,11 +53,11 @@ class MainWindow(QMainWindow):
         self.customers = CustomersTab(state)
         self.accounting = AccountingTab(state)
         self.settings_tab = SettingsTab(state)
-        self.tabs.addTab(self.inventory, "📦  Bestand")
-        self.tabs.addTab(self.documents, "🧾  Dokumente erstellen")
-        self.tabs.addTab(self.customers, "👥  Kunden")
-        self.tabs.addTab(self.accounting, "💶  Buchhaltung")
-        self.tabs.addTab(self.settings_tab, "⚙  Einstellungen")
+        self.tabs.addTab(self.inventory, "Bestand")
+        self.tabs.addTab(self.documents, "Belege")
+        self.tabs.addTab(self.customers, "Kunden")
+        self.tabs.addTab(self.accounting, "Buchhaltung")
+        self.tabs.addTab(self.settings_tab, "Einstellungen")
         self.customers.createDocumentRequested.connect(self._document_for_customer)
         state.settingsChanged.connect(self._update_modules)
         self._update_modules()
@@ -71,7 +71,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
         self.statusBar().showMessage("Bereit.")
 
-        self._qsettings = QSettings("CNCTD", APP_NAME)
+        self._qsettings = QSettings("CNCTD", "CNCTD.STOCK")
         geometry = self._qsettings.value("geometry")
         if geometry is not None:
             self.restoreGeometry(geometry)

@@ -1,4 +1,4 @@
-"""CNCTD.STOCK – Lagerverwaltung mit Rechnungs- und Lieferschein-Erstellung."""
+"""CNCTD.KONTOR – Lagerverwaltung mit Rechnungs- und Lieferschein-Erstellung."""
 
-APP_NAME = "CNCTD.STOCK"
-APP_VERSION = "1.3.0"
+APP_NAME = "CNCTD.KONTOR"
+APP_VERSION = "1.3.1"

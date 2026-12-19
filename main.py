@@ -1,4 +1,4 @@
-"""Startpunkt von CNCTD.STOCK."""
+"""Startpunkt von CNCTD.KONTOR."""
 
 import sys
 import traceback
@@ -20,7 +20,7 @@ def _set_windows_app_id() -> None:
     if sys.platform == "win32":
         try:
             import ctypes
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(f"CNCTD.STOCK.{APP_VERSION}")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(f"CNCTD.KONTOR.{APP_VERSION}")
         except Exception:  # noqa: BLE001
             pass
 
@@ -37,7 +37,7 @@ def _excepthook(exc_type, exc, tb):
 
 
 def _selftest(target: str) -> int:
-    """`CNCTD.STOCK.exe --selftest <datei.pdf>` – prüft die PDF-Engine ohne GUI (für den Build)."""
+    """`CNCTD.KONTOR.exe --selftest <datei.pdf>` – prüft die PDF-Engine ohne GUI (für den Build)."""
     from datetime import date
 
     from cnctd_stock.database import DOC_INVOICE, SETTINGS_COLUMNS

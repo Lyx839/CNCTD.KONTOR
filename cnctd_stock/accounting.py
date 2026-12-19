@@ -790,6 +790,6 @@ def euer_pdf(db: Database, report: EuerReport, target: Path) -> Path:
         "Vordruck. Diese Auswertung ersetzt keine steuerliche Beratung.", small)]
     target = Path(target)
     SimpleDocTemplate(str(target), pagesize=A4, leftMargin=22 * mm, rightMargin=20 * mm, topMargin=20 * mm,
-                      bottomMargin=18 * mm, title=f"EÜR {report.year}", creator="CNCTD.STOCK").build(story)
+                      bottomMargin=18 * mm, title=f"EÜR {report.year}", creator="CNCTD.KONTOR").build(story)
     db.log_event("EUER_ERSTELLT", {"jahr": report.year, "datei": target.name, "gewinn_cent": report.profit})
     return target

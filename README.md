@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" alt="CNCTD.STOCK">
+  <img src="assets/icon.png" width="128" alt="CNCTD.KONTOR">
 </p>
 
-<h1 align="center">CNCTD.STOCK</h1>
+<h1 align="center">CNCTD.KONTOR</h1>
 
 <p align="center">
   Lagerbestand · Rechnungen · Lieferscheine · Buchhaltung (EÜR)<br>
@@ -21,7 +21,7 @@
 
 ![Dokumente erstellen](docs/screenshots/dokumente.png)
 
-> **English:** CNCTD.STOCK is a free, open-source Windows desktop app for inventory management, invoices
+> **English:** CNCTD.KONTOR is a free, open-source Windows desktop app for inventory management, invoices
 > and delivery notes, with an optional bookkeeping module for German small businesses (EÜR). The user
 > interface is currently **German only**; the inventory and document features work anywhere, the tax
 > features follow German law (GoBD, § 19 UStG, Anlage EÜR).
@@ -29,8 +29,8 @@
 ## Download & Start
 
 1. Unter [**Releases**](../../releases/latest) entweder
-   - `CNCTD.STOCK.exe` herunterladen (portabel, keine Installation nötig) **oder**
-   - `CNCTD.STOCK_Setup.exe` (Installer mit Startmenü-Eintrag, ohne Administratorrechte).
+   - `CNCTD.KONTOR.exe` herunterladen (portabel, keine Installation nötig) **oder**
+   - `CNCTD.KONTOR_Setup.exe` (Installer mit Startmenü-Eintrag, ohne Administratorrechte).
 2. Starten. Beim ersten Start öffnen sich die **Einstellungen**: Firmendaten, Logo, Steuernummer und
    Bankverbindung eintragen und speichern. Mit **Test-Rechnung** das Layout prüfen.
 
@@ -63,7 +63,7 @@
 
 ## GoBD
 
-CNCTD.STOCK setzt die technischen Anforderungen der GoBD um. Ein offizielles GoBD-Zertifikat für
+CNCTD.KONTOR bietet Archivierung und Protokollierung. Ein offizielles GoBD-Zertifikat für
 Software gibt es nicht – ordnungsgemäß ist immer das Gesamtverfahren aus Programm, Nutzung und
 **Verfahrensdokumentation** (Vorlage: im Programm unter Einstellungen oder
 [docs/Verfahrensdokumentation_Vorlage.docx](docs/Verfahrensdokumentation_Vorlage.docx)).
@@ -81,7 +81,7 @@ Software gibt es nicht – ordnungsgemäß ist immer das Gesamtverfahren aus Pro
 
 ## Haftungsausschluss
 
-CNCTD.STOCK wird ohne Gewähr bereitgestellt (siehe [Lizenz](LICENSE)). Die Software ersetzt **keine
+CNCTD.KONTOR wird ohne Gewähr bereitgestellt (siehe [Lizenz](LICENSE)). Die Software ersetzt **keine
 Steuer- oder Rechtsberatung**. Prüfen Sie Rechnungsangaben, Aufbewahrungspflichten und die
 EÜR-Werte im Zweifel mit einer Steuerberaterin bzw. einem Steuerberater. Nicht enthalten sind unter
 anderem: direkte ELSTER-Übermittlung, automatischer Bankabruf (FinTS), Anlagenverzeichnis/AfA-Berechnung,
@@ -107,8 +107,8 @@ build.bat
 ```
 
 `build.bat` legt eine virtuelle Umgebung an, installiert die Abhängigkeiten, erzeugt Icon und
-UI-Grafiken und baut `dist\CNCTD.STOCK.exe` (PyInstaller) sowie – falls Inno Setup vorhanden ist –
-`installer\Output\CNCTD.STOCK_Setup.exe`.
+UI-Grafiken und baut `dist\CNCTD.KONTOR.exe` (PyInstaller) sowie – falls Inno Setup vorhanden ist –
+`installer\Output\CNCTD.KONTOR_Setup.exe`.
 
 Entwicklung und Tests:
 

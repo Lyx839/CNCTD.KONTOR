@@ -4,7 +4,6 @@ import os
 import sys
 from pathlib import Path
 
-from . import APP_NAME
 
 
 def is_frozen() -> bool:
@@ -49,7 +48,8 @@ def _resolve_data_dir() -> Path:
         return portable
     # Installierte Variante (z. B. unter "Programme"): Benutzerprofil verwenden.
     base = Path(os.environ.get("APPDATA", Path.home()))
-    fallback = base / APP_NAME
+    # Keep the original data directory across the KONTOR rename.
+    fallback = base / "CNCTD.STOCK"
     fallback.mkdir(parents=True, exist_ok=True)
     return fallback
 
@@ -57,4 +57,4 @@ def _resolve_data_dir() -> Path:
 DATA_DIR = _resolve_data_dir()
 DB_PATH = DATA_DIR / "cnctd_stock.db"
 ASSETS_DIR = DATA_DIR / "assets"
-DEFAULT_PDF_DIR = Path.home() / "Documents" / APP_NAME
+DEFAULT_PDF_DIR = Path.home() / "Documents" / "CNCTD.STOCK"

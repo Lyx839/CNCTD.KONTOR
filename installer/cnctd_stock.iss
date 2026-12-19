@@ -1,10 +1,10 @@
-; Inno Setup 6 – Installer für CNCTD.STOCK
+; Inno Setup 6 – Installer für CNCTD.KONTOR
 ; Wird von build.bat automatisch aufgerufen (oder: ISCC.exe installer\cnctd_stock.iss)
 
-#define AppName      "CNCTD.STOCK"
-#define AppVersion   "1.3.0"
+#define AppName      "CNCTD.KONTOR"
+#define AppVersion   "1.3.1"
 #define AppPublisher "CNCTD.VERSE"
-#define AppExe       "CNCTD.STOCK.exe"
+#define AppExe       "CNCTD.KONTOR.exe"
 
 [Setup]
 AppId={{7C1B4E2A-5D3F-4A8B-9E61-C7D2F0A4B913}
@@ -19,7 +19,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=Output
-OutputBaseFilename=CNCTD.STOCK_Setup
+OutputBaseFilename=CNCTD.KONTOR_Setup
 SetupIconFile=..\assets\cnctd_stock.ico
 UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2/max

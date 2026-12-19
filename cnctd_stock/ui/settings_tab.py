@@ -292,7 +292,7 @@ class SettingsTab(QWidget):
         h.setSectionResizeMode(0, QHeaderView.Stretch)
         h.setSectionResizeMode(1, QHeaderView.Fixed)
         h.resizeSection(1, 130)
-        btn_add = QPushButton("＋ Versandart")
+        btn_add = QPushButton("Versandart")
         btn_remove = QPushButton("Entfernen")
         btn_remove.setObjectName("Danger")
         hint = QLabel("Der Preis wird bei Auswahl der Versandart als Versandkosten vorgeschlagen und "

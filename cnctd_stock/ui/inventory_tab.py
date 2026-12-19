@@ -63,13 +63,13 @@ class InventoryTab(QWidget):
         # Werkzeugleiste
         self.search = QLineEdit()
         self.search.setObjectName("Search")
-        self.search.setPlaceholderText("🔍  Bestand durchsuchen (Nr., Bezeichnung, Einheit …)")
+        self.search.setPlaceholderText("Bestand durchsuchen (Nr., Bezeichnung, Einheit …)")
         self.search.setClearButtonEnabled(True)
 
-        self.btn_add = QPushButton("＋  Artikel hinzufügen")
+        self.btn_add = QPushButton("Neuer Artikel")
         self.btn_add.setObjectName("Primary")
-        self.btn_edit = QPushButton("Artikel bearbeiten")
-        self.btn_delete = QPushButton("Artikel löschen")
+        self.btn_edit = QPushButton("Bearbeiten")
+        self.btn_delete = QPushButton("Löschen")
         self.btn_delete.setObjectName("Danger")
         self.btn_export = QPushButton("CSV-Export")
 
@@ -165,7 +165,7 @@ class InventoryTab(QWidget):
             text = f"Artikel „{a.article_no} – {a.name}“ wirklich löschen?"
         else:
             text = f"{len(ids)} Artikel wirklich löschen?"
-        answer = QMessageBox.question(self, "Artikel löschen", text + "\n\nDies kann nicht rückgängig gemacht werden.")
+        answer = QMessageBox.question(self, "Löschen", text + "\n\nDies kann nicht rückgängig gemacht werden.")
         if answer == QMessageBox.Yes:
             self.db.delete_articles(ids)
             self.state.inventoryChanged.emit()
