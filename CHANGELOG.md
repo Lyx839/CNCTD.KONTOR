@@ -19,7 +19,7 @@
 - Automatische Tests (pytest) und GitHub-Workflows für Tests und Releases.
 
 ## 1.2.0
-- GoBD: unveränderbare Belege, Stornorechnungen, automatische fortlaufende Nummern, revisionssicheres
+- GoBD: unveränderbare Belege, Stornorechnungen, automatische fortlaufende Nummern, schreibgeschütztes
   Archiv mit SHA-256, verkettetes Änderungsprotokoll, Integritätsprüfung.
 - Datensicherung als ZIP inkl. Archiv, geschützte Wiederherstellung.
 - Datenexport für die Betriebsprüfung (GDPdU-Beschreibungsstandard) und Verfahrensdokumentation (Word).

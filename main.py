@@ -80,7 +80,7 @@ def main() -> int:
         QMessageBox.critical(None, APP_NAME, f"Die Datenbank konnte nicht geöffnet werden:\n{exc}")
         return 1
 
-    # Belege aus Versionen vor dem GoBD-Modus einmalig ins revisionssichere Archiv übernehmen.
+    # Belege aus Versionen vor dem GoBD-Modus einmalig ins schreibgeschützte Archiv übernehmen.
     try:
         migrated = gobd.migrate_legacy(db)
     except Exception as exc:  # noqa: BLE001
@@ -89,7 +89,7 @@ def main() -> int:
     if migrated or db.migration_warnings:
         text = ""
         if migrated:
-            text += (f"GoBD-Modus aktiviert: {migrated} bestehende(r) Beleg(e) wurden ins revisionssichere "
+            text += (f"GoBD-Modus aktiviert: {migrated} bestehende(r) Beleg(e) wurden ins schreibgeschützte "
                      "Archiv übernommen.\n\nAb jetzt sind Belege unveränderbar, Korrekturen erfolgen per Storno, "
                      "und alle Änderungen werden protokolliert.")
         if db.migration_warnings:

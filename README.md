@@ -44,7 +44,7 @@
 | **Bestand** | Artikel mit Nummer, Einheit, Menge, Stückpreis und Warenwert; Suche, Sortierung, CSV-Export, Kennzahlen |
 | **Dokumente** | Rechnungen und Lieferscheine per Drag & Drop aus dem Bestand; Kunde wählen, abweichende Lieferadresse, Versandart, Versandkosten, Sendungsnummer; Bestand automatisch abbuchen; PDF mit eigenem Logo; Vorschau mit Wasserzeichen „ENTWURF“ |
 | **Kunden** | Kundenstamm mit Rechnungs- und Lieferadresse, bevorzugter Versandart und Belegzähler |
-| **Archiv** | Alle Belege revisionssicher archiviert; Stornorechnungen statt Löschen; Sendungsnummern nachtragen |
+| **Archiv** | Alle Belege unveränderbar archiviert (mit SHA-256-Prüfsumme); Stornorechnungen statt Löschen; Sendungsnummern nachtragen |
 | **Buchhaltung** *(optional)* | Einnahmen-Überschuss-Rechnung: Ausgaben mit Beleg (PDF/Foto), offene Posten, Kontoauszug-Import (Bank-CSV, CAMT.053, PayPal) mit Zuordnungsvorschlägen, Kassenbuch, Geldtransit und Privatbuchungen, EÜR als PDF für „Mein ELSTER“ |
 | **Einstellungen** | Absender, Logo, Steuerangaben, Kleinunternehmerregelung (§ 19 UStG), Versandarten, Nummernkreise, Datensicherung, Datenexport für die Betriebsprüfung, Verfahrensdokumentation |
 

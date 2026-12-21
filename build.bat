@@ -29,6 +29,8 @@ echo [4/5] Baue portable EXE mit PyInstaller ...
     --icon "assets\cnctd_stock.ico" ^
     --version-file "version_info.txt" ^
     --add-data "assets;assets" ^
+    --add-data "LICENSE;." ^
+    --add-data "THIRD_PARTY_NOTICES.md;." ^
     main.py
 if errorlevel 1 goto :error
 

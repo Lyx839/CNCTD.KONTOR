@@ -1,4 +1,4 @@
-"""GoBD-Funktionen: revisionssicheres Archiv, Belegerstellung, Storno, Integritätsprüfung,
+"""GoBD-Funktionen: schreibgeschütztes Archiv mit Prüfsummen, Belegerstellung, Storno, Integritätsprüfung,
 Datensicherung, Datenexport für die Betriebsprüfung und Verfahrensdokumentation.
 """
 
