@@ -24,14 +24,7 @@ if not exist "assets\cnctd_stock.ico" goto :error
 %PY% tools\make_ui_assets.py || goto :error
 
 echo [4/5] Baue portable EXE mit PyInstaller ...
-%PY% -m PyInstaller --noconfirm --clean --noconsole --onefile ^
-    --name "CNCTD.KONTOR" ^
-    --icon "assets\cnctd_stock.ico" ^
-    --version-file "version_info.txt" ^
-    --add-data "assets;assets" ^
-    --add-data "LICENSE;." ^
-    --add-data "THIRD_PARTY_NOTICES.md;." ^
-    main.py
+%PY% -m PyInstaller --noconfirm --clean CNCTD.KONTOR.spec
 if errorlevel 1 goto :error
 
 echo [5/5] Installer (optional) ...

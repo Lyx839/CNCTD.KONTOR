@@ -9,6 +9,7 @@ build/
 dist/
 installer/Output/
 *.spec
+!CNCTD.KONTOR.spec
 
 # Laufzeitdaten – enthalten Geschäftsdaten und dürfen nie ins Repository
 data/
