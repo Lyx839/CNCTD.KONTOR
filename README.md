@@ -140,5 +140,5 @@ installer/                  Inno-Setup-Skript
 
 ## Lizenz
 
-[MIT](LICENSE) © 2026 CONNECTED VERSE GbR. Verwendete Bibliotheken und deren Lizenzen:
+Alle Rechte vorbehalten, © 2026 CONNECTED VERSE GbR (siehe [LICENSE](LICENSE)). Verwendete Bibliotheken und deren Lizenzen:
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
