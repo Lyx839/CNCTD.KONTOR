@@ -140,5 +140,5 @@ installer/                  Inno-Setup-Skript
 
 ## Lizenz
 
-[MIT](LICENSE) © 2026 CNCTD.VERSE (NEZ839). Verwendete Bibliotheken und deren Lizenzen:
+[MIT](LICENSE) © 2026 CONNECTED VERSE GbR. Verwendete Bibliotheken und deren Lizenzen:
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

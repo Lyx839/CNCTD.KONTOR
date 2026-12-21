@@ -23,20 +23,19 @@ jobs:
         run: pip install -r requirements.txt -r requirements-dev.txt
       - name: Tests
         run: python -m pytest -q
-      - name: Icon und UI-Grafiken erzeugen
+      - name: UI-Grafiken erzeugen
         run: |
-          python tools/make_icon.py
           python tools/make_ui_assets.py
       - name: EXE bauen (PyInstaller)
         run: >
           python -m PyInstaller --noconfirm --clean --noconsole --onefile
-          --name "CNCTD.STOCK" --icon "assets\cnctd_stock.ico"
+          --name "CNCTD.KONTOR" --icon "assets\cnctd_stock.ico"
           --version-file "version_info.txt" --add-data "assets;assets" main.py
       - name: Selbsttest der EXE
         shell: pwsh
         run: |
           $pdf = "$env:RUNNER_TEMP\selftest.pdf"
-          $p = Start-Process -FilePath dist\CNCTD.STOCK.exe -ArgumentList "--selftest", $pdf -PassThru -Wait
+          $p = Start-Process -FilePath dist\CNCTD.KONTOR.exe -ArgumentList "--selftest", $pdf -PassThru -Wait
           if ($p.ExitCode -ne 0 -or -not (Test-Path $pdf)) { throw "Selbsttest fehlgeschlagen" }
       - name: Installer bauen (Inno Setup)
         shell: pwsh
@@ -47,6 +46,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/CNCTD.STOCK.exe
-            installer/Output/CNCTD.STOCK_Setup.exe
+            dist/CNCTD.KONTOR.exe
+            installer/Output/CNCTD.KONTOR_Setup.exe
           body_path: CHANGELOG.md

@@ -3,7 +3,7 @@
 
 #define AppName      "CNCTD.KONTOR"
 #define AppVersion   "1.3.1"
-#define AppPublisher "CNCTD.VERSE"
+#define AppPublisher "CONNECTED VERSE GbR"
 #define AppExe       "CNCTD.KONTOR.exe"
 
 [Setup]

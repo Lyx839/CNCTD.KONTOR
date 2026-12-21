@@ -721,7 +721,7 @@ class DocumentsTab(QWidget):
     def _preview(self) -> None:
         data = self._document_data(self.number_edit.text().strip() or "VORSCHAU")
         data.draft = True
-        target = Path(tempfile.gettempdir()) / "CNCTD.STOCK" / f"Vorschau_{now_stamp()}.pdf"
+        target = Path(tempfile.gettempdir()) / "CNCTD.KONTOR" / f"Vorschau_{now_stamp()}.pdf"
         try:
             build_document(data, target)
         except Exception as exc:  # noqa: BLE001 – Fehler dem Nutzer anzeigen

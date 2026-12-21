@@ -444,7 +444,7 @@ class SettingsTab(QWidget):
 
     # --------------------------------------------------------------- backup
     def _backup(self) -> None:
-        default = str(Path.home() / "Documents" / f"CNCTD_STOCK_Sicherung_{now_stamp()}.zip")
+        default = str(Path.home() / "Documents" / f"CNCTD_KONTOR_Sicherung_{now_stamp()}.zip")
         path, _ = QFileDialog.getSaveFileName(self, "Datensicherung erstellen", default, "ZIP-Archiv (*.zip)")
         if not path:
             return
@@ -506,7 +506,7 @@ class SettingsTab(QWidget):
             "Änderungsprotokoll als CSV, Beschreibung index.xml (GDPdU-Standard) sowie alle Beleg-PDFs.")
 
     def _procedure_doc(self) -> None:
-        default = str(Path.home() / "Documents" / "Verfahrensdokumentation_CNCTD_STOCK.docx")
+        default = str(Path.home() / "Documents" / "Verfahrensdokumentation_CNCTD_KONTOR.docx")
         path, _ = QFileDialog.getSaveFileName(self, "Verfahrensdokumentation speichern", default,
                                               "Word-Dokument (*.docx)")
         if not path:

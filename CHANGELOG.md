@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.3.1
+- Das Produkt heißt jetzt **CNCTD.KONTOR** (vorher CNCTD.STOCK); neue Projektfarbe, Wortmarke und
+  App-Symbole für CNCTD.VERSE.
+- Übersichtlichere Belegerfassung.
+- Datenordner und Datenbank bleiben unverändert, vorhandene Daten werden weiter gefunden.
+- Neue Sicherungs- und Verfahrensdokumentations-Dateien heißen CNCTD_KONTOR_….
+- Anbieter ist die CONNECTED VERSE GbR.
+
 ## 1.3.0
 - Neues optionales Modul **Buchhaltung** (Einnahmen-Überschuss-Rechnung): Übersicht, Buchungsjournal,
   offene Posten, Bankabgleich (CSV, CAMT.053/.052, PayPal-CSV) mit Zuordnungsvorschlägen, Kassenbuch,
