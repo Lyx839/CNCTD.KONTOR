@@ -27,16 +27,19 @@ jobs:
         run: |
           python tools/make_ui_assets.py
       - name: EXE bauen (PyInstaller)
-        run: >
-          python -m PyInstaller --noconfirm --clean --noconsole --onefile
-          --name "CNCTD.KONTOR" --icon "assets\cnctd_stock.ico"
-          --version-file "version_info.txt" --add-data "assets;assets" main.py
+        run: python -m PyInstaller --noconfirm --clean CNCTD.KONTOR.spec
+      - name: Lizenztexte sammeln und Paket prüfen
+        run: python tools/lizenzen.py
       - name: Selbsttest der EXE
         shell: pwsh
         run: |
+          $env:CNCTD_STOCK_DATA_DIR = "$env:RUNNER_TEMP\data"
           $pdf = "$env:RUNNER_TEMP\selftest.pdf"
-          $p = Start-Process -FilePath dist\CNCTD.KONTOR.exe -ArgumentList "--selftest", $pdf -PassThru -Wait
+          $p = Start-Process -FilePath dist\CNCTD.KONTOR\CNCTD.KONTOR.exe -ArgumentList "--selftest", $pdf -PassThru -Wait
           if ($p.ExitCode -ne 0 -or -not (Test-Path $pdf)) { throw "Selbsttest fehlgeschlagen" }
+      - name: Portable ZIP
+        shell: pwsh
+        run: Compress-Archive dist\CNCTD.KONTOR dist\CNCTD.KONTOR_portabel.zip
       - name: Installer bauen (Inno Setup)
         shell: pwsh
         run: |
@@ -46,6 +49,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/CNCTD.KONTOR.exe
+            dist/CNCTD.KONTOR_portabel.zip
             installer/Output/CNCTD.KONTOR_Setup.exe
           body_path: CHANGELOG.md

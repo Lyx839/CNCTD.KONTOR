@@ -1,7 +1,7 @@
 # Verwendete Software von Drittanbietern
 
-CNCTD.KONTOR selbst steht unter der [MIT-Lizenz](LICENSE). Die ausgelieferte `.exe` enthält zusätzlich
-folgende Bibliotheken, die unter ihren eigenen Lizenzen stehen:
+CNCTD.KONTOR ist proprietäre Software der CONNECTED VERSE GbR (siehe [LICENSE](LICENSE)). Das ausgelieferte
+Programm enthält zusätzlich folgende Bibliotheken, die unter ihren eigenen Lizenzen stehen:
 
 | Komponente | Zweck | Lizenz |
 |---|---|---|
@@ -14,7 +14,9 @@ folgende Bibliotheken, die unter ihren eigenen Lizenzen stehen:
 | [PyInstaller](https://pyinstaller.org/) | Erstellung der `.exe` | GPL-2.0 mit Bootloader-Ausnahme (die erzeugte `.exe` darf unter beliebiger Lizenz verteilt werden) |
 | [Inno Setup](https://jrsoftware.org/isinfo.php) | Erstellung des Installers | Inno Setup License (kostenlos für nicht-kommerzielle Nutzung) |
 
-**Hinweis zu Qt/PySide6 (LGPL-3.0):** Qt wird unverändert verwendet. Der vollständige Quellcode von
-CNCTD.KONTOR liegt in diesem Repository; die Anwendung kann mit einer anderen Qt-/PySide6-Version neu
-gebaut werden (siehe README, Abschnitt „Aus dem Quellcode bauen“). Den Quellcode von Qt erhalten Sie
-unter https://download.qt.io/.
+**Hinweis zu Qt/PySide6 (LGPL-3.0):** Qt wird unverändert verwendet und liegt als eigene DLL-Dateien im
+Ordner `_internal\PySide6`. Sie können diese Dateien durch eine eigene, passende Fassung ersetzen. Den
+Quellcode von Qt erhalten Sie unter https://download.qt.io/.
+
+Die vollständige Liste und alle Lizenztexte erzeugt `tools/lizenzen.py` bei jedem Bau. Sie liegen im
+Programmordner: `THIRD_PARTY_NOTICES.txt` und `Lizenzen`.

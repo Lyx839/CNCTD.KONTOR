@@ -29,7 +29,7 @@
 ## Download & Start
 
 1. Unter [**Releases**](../../releases/latest) entweder
-   - `CNCTD.KONTOR.exe` herunterladen (portabel, keine Installation nötig) **oder**
+   - `CNCTD.KONTOR_portabel.zip` herunterladen und entpacken (portabel, keine Installation nötig) **oder**
    - `CNCTD.KONTOR_Setup.exe` (Installer mit Startmenü-Eintrag, ohne Administratorrechte).
 2. Starten. Beim ersten Start öffnen sich die **Einstellungen**: Firmendaten, Logo, Steuernummer und
    Bankverbindung eintragen und speichern. Mit **Test-Rechnung** das Layout prüfen.
@@ -107,7 +107,7 @@ build.bat
 ```
 
 `build.bat` legt eine virtuelle Umgebung an, installiert die Abhängigkeiten, erzeugt Icon und
-UI-Grafiken und baut `dist\CNCTD.KONTOR.exe` (PyInstaller) sowie – falls Inno Setup vorhanden ist –
+UI-Grafiken und baut `dist\CNCTD.KONTOR` samt `dist\CNCTD.KONTOR_portabel.zip` (PyInstaller) sowie – falls Inno Setup vorhanden ist –
 `installer\Output\CNCTD.KONTOR_Setup.exe`.
 
 Entwicklung und Tests:

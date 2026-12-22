@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.3.2
+- KONTOR ist jetzt ein Programmordner statt einer einzelnen `.exe`. Es startet schneller, und die
+  Qt-Dateien lassen sich austauschen (LGPL-3.0). Die portable Fassung kommt als ZIP.
+- Alle Lizenztexte der Fremdbausteine liegen im Programmordner (`Lizenzen`, `THIRD_PARTY_NOTICES.txt`).
+- Der Ordner `data` neben der `.exe` bleibt unverändert. Er kommt nie in ein Setup oder eine ZIP.
+
 ## 1.3.1
 - Das Produkt heißt jetzt **CNCTD.KONTOR** (vorher CNCTD.STOCK); neue Projektfarbe, Wortmarke und
   App-Symbole für CNCTD.VERSE.

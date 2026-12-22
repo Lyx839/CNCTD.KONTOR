@@ -2,7 +2,7 @@
 ; Wird von build.bat automatisch aufgerufen (oder: ISCC.exe installer\cnctd_stock.iss)
 
 #define AppName      "CNCTD.KONTOR"
-#define AppVersion   "1.3.1"
+#define AppVersion   "1.3.2"
 #define AppPublisher "CONNECTED VERSE GbR"
 #define AppExe       "CNCTD.KONTOR.exe"
 
@@ -34,9 +34,14 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "..\dist\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
-Source: "..\THIRD_PARTY_NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
+; "data" sind Geschäftsdaten und kommen nie ins Setup.
+Source: "..\dist\CNCTD.KONTOR\*"; DestDir: "{app}"; Excludes: "\data,\data\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[InstallDelete]
+; Reste der Vorversion. Der Ordner "data" bleibt unberührt.
+Type: filesandordirs; Name: "{app}\_internal"
+Type: filesandordirs; Name: "{app}\Lizenzen"
+Type: files; Name: "{app}\THIRD_PARTY_NOTICES.md"
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExe}"
